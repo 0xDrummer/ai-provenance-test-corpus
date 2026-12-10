@@ -12,7 +12,7 @@ Published for journalists, researchers, standards engineers, and platform integr
 
 - **Study #1 Methodology & Corpus Hub (Live Pre-Collection Preview — `0/12` empirical results pending Dec 17–30, 2026)**: [2026 AI Provenance & Metadata Survival Index](https://remove.dog/research/2026-ai-provenance-survival-index)
 - **71-Entity Policy Inventory (Live + JSON/CSV)**: [RemoveDog AI Metadata & C2PA Policy Tracker](https://remove.dog/policy-tracker) ([JSON](https://remove.dog/policy-tracker.json) · [CSV](https://remove.dog/policy-tracker.csv))
-- **Browser-Local Inspector (Zero Upload, JPEG/PNG/WebP)**: [RemoveDog Metadata Inspector](https://remove.dog/tools/metadata-inspector) *(parses JPEG, PNG, and WebP locally in the browser; HEIC and AVIF return a `partial` result locally; container visibility only—no C2PA cryptographic signature verification, AI probability scoring, or invisible watermark detection)*
+- **Browser-Local Inspector (Zero Upload, 5 Formats — Web Inspector V2)**: [RemoveDog Metadata Inspector](https://remove.dog/tools/metadata-inspector) *(parses JPEG, PNG, WebP, AVIF, and HEIC/HEIF locally in the browser with unified Web + OSS + Ext 5-format parity — verified for exact report equality across all 14 named Study #1 synthetic binaries; container visibility only—no C2PA cryptographic signature verification, AI probability scoring, or invisible watermark detection)*
 - **Standalone Open-Source Inspector Library & CLI**: [0xDrummer/metadata-inspector](https://github.com/0xDrummer/metadata-inspector) *(MIT TypeScript package & CLI supporting JPEG, PNG, WebP, AVIF, and HEIC/HEIF)*
 
 > **Immutability Note (`v0.1.0`):** The [`v0.1.0`](https://github.com/0xDrummer/ai-provenance-test-corpus/releases/tag/v0.1.0) release tag and all 10 `CC0-1.0` fixtures under `fixtures/` remain completely untouched so `--branch v0.1.0` checksums and verification hashes remain bit-for-bit immutable. The `charts/` directory and Study #1 links were added on `main`.
@@ -33,11 +33,11 @@ Both self-contained XML SVGs in [`charts/`](./charts/) contain zero scripts, zer
 
 ### 2. Image Container Metadata Anatomy (`charts/container-metadata-anatomy.svg`)
 
-![Technical architecture diagram comparing container metadata locations across JPEG (APP1 EXIF/XMP, APP13 Photoshop 8BIM 0x0404 IPTC-IIM, APP11 JPEG XT JUMBF c2pa/c2ma/c2um, COM), PNG (eXIf, tEXt/zTXt/iTXt prompt chunks, XML:com.adobe.xmp, caBX, tIME), WebP (EXIF, XMP, C2PA RIFF chunks), and ISOBMFF AVIF/HEIC (ftyp, meta/iinf/iloc Exif and mime XMP items, uuid/c2pa/jumb boxes), alongside parser limits and out-of-scope boundaries.](./charts/container-metadata-anatomy.svg)
+![Technical architecture diagram comparing unified Web + OSS + Ext container metadata locations across JPEG (APP1 EXIF/XMP, APP13 Photoshop 8BIM 0x0404 IPTC-IIM with byte-count fallback, APP11 JPEG XT JUMBF c2pa/c2ma/c2um, COM), PNG (eXIf, tEXt/zTXt/iTXt prompt chunks, XML:com.adobe.xmp, caBX, tIME), WebP (EXIF, XMP, native C2PA RIFF chunks), and ISOBMFF AVIF/HEIC (ftyp, meta/iinf/iloc Exif and mime XMP items, uuid/c2pa/jumb boxes), alongside parser safety limits, a Signature not checked legend, and out-of-scope boundaries.](./charts/container-metadata-anatomy.svg)
 
-- **File**: [`charts/container-metadata-anatomy.svg`](./charts/container-metadata-anatomy.svg) (`1280×860`, `24,083` bytes)
-- **SHA-256**: `78199b188cd33a76ac655dd9772dae9fa38eb37e1fa3bc76a2a0010ab90dbe1c`
-- **Scope**: Matches [`0xDrummer/metadata-inspector@0.1.0`](https://github.com/0xDrummer/metadata-inspector) container parsing architecture across JPEG, PNG, WebP, and ISOBMFF (`AVIF`/`HEIC`), plus explicit out-of-scope boundaries (no cryptographic C2PA validation or invisible pixel watermarks such as SynthID).
+- **File**: [`charts/container-metadata-anatomy.svg`](./charts/container-metadata-anatomy.svg) (`1280×860`, `24,108` bytes)
+- **SHA-256**: `25f5d803530c5d60e4d8e1d89d2a2a5c785bd25f889e286a8e4193a6e2738c45`
+- **Scope**: Reflects unified live **Web + OSS + Ext** 5-format container parsing parity across JPEG, PNG, WebP, and ISOBMFF (`AVIF`/`HEIC`) — matching live Web Metadata Inspector V2 and [`0xDrummer/metadata-inspector@0.1.0`](https://github.com/0xDrummer/metadata-inspector) across all 14 named Study #1 synthetic binaries (with explicit `(Signature not checked)` legend and out-of-scope boundaries: no cryptographic C2PA validation or invisible pixel watermarks such as SynthID).
 
 > **CC BY 4.0 Attribution vs. Optional Hyperlinks:** Under [`charts/LICENSE-CHARTS`](./charts/LICENSE-CHARTS) (`CC BY 4.0`), reuse of `charts/*.svg` requires credit (e.g., `RemoveDog`), a reference/link to CC BY 4.0, and noting any modifications. **An SEO hyperlink/backlink to `remove.dog` is strictly optional** — plain-text attribution (`RemoveDog · remove.dog/research/2026-ai-provenance-survival-index`) satisfies CC BY 4.0.
 

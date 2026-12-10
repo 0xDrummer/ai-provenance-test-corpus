@@ -33,8 +33,8 @@
   <rect x="646" y="121" width="12" height="12" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
   <text x="664" y="131" class="font-sans" font-size="11" font-weight="600" fill="#92400E">AI Prompt / Text / Comment</text>
 
-  <rect x="866" y="121" width="12" height="12" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
-  <text x="884" y="131" class="font-sans" font-size="11" font-weight="600" fill="#115E59">C2PA / JUMBF Structural Markers (Unsigned)</text>
+  <rect x="844" y="121" width="12" height="12" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+  <text x="862" y="131" class="font-sans" font-size="10.8" font-weight="600" fill="#115E59">C2PA / JUMBF Structural Markers (Signature not checked)</text>
 
   <!-- ==================== COLUMN 1: JPEG (x=40, w=288) ==================== -->
   <rect x="40" y="158" width="288" height="484" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
@@ -65,8 +65,8 @@
   <!-- JPEG Block 4: APP13 IPTC-IIM -->
   <rect x="56" y="400" width="256" height="56" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
   <text x="66" y="417" class="font-mono" font-size="10.5" font-weight="700" fill="#4C1D95">APP13 (0xFFED) · Photoshop 3.0</text>
-  <text x="66" y="434" class="font-sans" font-size="9.5" fill="#5B21B6">• OSS/Ext: 8BIM 0x0404 IPTC-IIM Record 2</text>
-  <text x="66" y="449" class="font-sans" font-size="9.5" fill="#5B21B6">• Byte-count fallback (OSS/Ext) · Web: count only</text>
+  <text x="66" y="434" class="font-sans" font-size="9.5" fill="#5B21B6">• 8BIM 0x0404 IPTC-IIM Record 2 (Web+OSS+Ext)</text>
+  <text x="66" y="449" class="font-sans" font-size="9.5" fill="#5B21B6">• Bounded subset with byte-count fallback</text>
 
   <!-- JPEG Block 5: APP11 JUMBF / C2PA -->
   <rect x="56" y="464" width="256" height="84" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
@@ -170,7 +170,7 @@
   <text x="674" y="443" class="font-mono" font-size="10.5" font-weight="700" fill="#115E59">C2PA · RIFF Provenance Chunk</text>
   <text x="674" y="460" class="font-sans" font-size="10" fill="#115E59">• Native WebP C2PA candidate marker</text>
   <text x="674" y="475" class="font-sans" font-size="10" fill="#115E59">• Cryptographic signature not validated</text>
-  <text x="674" y="490" class="font-sans" font-size="10" fill="#0F766E">• OSS/Ext: C2PA · Web: unparsed chunk</text>
+  <text x="674" y="490" class="font-sans" font-size="10" fill="#0F766E">• Web + OSS + Ext: native C2PA chunk marker</text>
 
   <!-- WebP Block 5: Ancillary -->
   <rect x="664" y="506" width="256" height="52" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
@@ -188,9 +188,9 @@
   <!-- ==================== COLUMN 4: ISOBMFF AVIF/HEIC (x=952, w=288) ==================== -->
   <rect x="952" y="158" width="288" height="484" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
   <path d="M964,158 H1228 A12,12 0 0 1 1240,170 V206 H952 V170 A12,12 0 0 1 964,158 Z" fill="#1E293B"/>
-  <text x="968" y="180" class="font-sans" font-size="14" font-weight="800" fill="#FFFFFF">ISOBMFF (AVIF/HEIC)</text>
-  <rect x="1132" y="167" width="94" height="19" rx="9.5" fill="#FEF3C7"/>
-  <text x="1179" y="180" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#92400E">OSS + Ext Only</text>
+  <text x="968" y="180" class="font-sans" font-size="13" font-weight="800" fill="#FFFFFF">ISOBMFF (AVIF/HEIC)</text>
+  <rect x="1126" y="167" width="102" height="19" rx="9.5" fill="#DCFCE7"/>
+  <text x="1177" y="180" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#166534">Web + OSS + Ext</text>
   <text x="968" y="198" class="font-mono" font-size="10" fill="#CBD5E1">Box tree: ftyp → meta → mdat</text>
 
   <!-- ISOBMFF Block 1: ftyp -->
@@ -231,8 +231,8 @@
   <rect x="968" y="564" width="256" height="68" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
   <text x="978" y="580" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">mdat · Encoded AV1 / HEVC Data</text>
   <text x="978" y="596" class="font-sans" font-size="9.5" fill="#475569">• Sequence moov tracks marked partial</text>
-  <text x="978" y="610" class="font-sans" font-size="9.5" fill="#92400E">• Live web tool (/tools/metadata-inspector)</text>
-  <text x="978" y="623" class="font-sans" font-size="9.5" fill="#92400E">  returns partial for AVIF/HEIC locally</text>
+  <text x="978" y="610" class="font-sans" font-size="9.5" fill="#475569">• Live web tool (/tools/metadata-inspector)</text>
+  <text x="978" y="623" class="font-sans" font-size="9.5" fill="#475569">  parses AVIF/HEIC boxes &amp; items locally</text>
 
 
   <!-- ==================== BOTTOM STRIP: BOUNDS & NON-SCOPE ==================== -->
@@ -254,7 +254,7 @@
   <text x="666" y="723" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">C2PA ≠ AI-generated:</tspan> Hardware cameras also embed C2PA; never sets AI flag alone.</text>
   <text x="666" y="744" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">Pixel watermarks &amp; stego:</tspan> SynthID &amp; NovelAI alpha steganography live in pixel data.</text>
   <text x="666" y="765" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">No AI probability score:</tspan> fieldCount: 0 means no parsed fields — never proof of origin.</text>
-  <text x="666" y="788" class="font-sans" font-size="10.5" font-weight="600" fill="#92400E">Surface note: Web tool runs narrower JPEG/PNG/WebP parser; OSS &amp; MV3 ext add AVIF/HEIC.</text>
+  <text x="666" y="788" class="font-sans" font-size="10.5" font-weight="600" fill="#92400E">Surface note: Web V2, OSS &amp; MV3 ext all inspect JPEG, PNG, WebP, AVIF &amp; HEIC locally.</text>
 
   <!-- Footer -->
   <text x="40" y="831" class="font-sans" font-size="10" font-weight="700" fill="#0F172A">Source: RemoveDog OSS (<tspan class="font-mono" fill="#1D4ED8">github.com/0xDrummer/metadata-inspector</tspan> · <tspan class="font-mono" fill="#1D4ED8">remove.dog/tools/metadata-inspector</tspan>)</text>
