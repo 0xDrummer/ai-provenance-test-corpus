@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" role="img" aria-labelledby="anat-title anat-desc">
+  <title id="anat-title">Image Container Metadata Anatomy Across JPEG, PNG, WebP, and ISOBMFF (AVIF/HEIC)</title>
+  <desc id="anat-desc">Technical architecture diagram of where real image metadata lives inside JPEG (APP1 EXIF/XMP with 262,144 UTF-16 code-unit XMP scan, APP13 Photoshop 8BIM 0x0404 IPTC-IIM Record 2 with byte-count fallback, APP11 JPEG XT JUMBF c2pa Manifest Store vs standalone c2ma/c2um, COM), PNG (eXIf, tEXt/zTXt/iTXt ComfyUI/A1111/NovelAI and XMP chunks with bounded fflate Unzlib, tIME, caBX), WebP (EXIF, XMP, and C2PA RIFF chunks), and ISOBMFF AVIF/HEIC (ftyp, meta/iinf/iloc Exif, mime XMP item and uuid XMP box, top-level/meta uuid/c2pa/jumb boxes, typed C2PA iinf items without iloc reads, and generic JUMBF items read via iloc with bounded jumd inspection), matching @removedog/metadata-inspector v0.1.0 deterministic parser bounds and non-scope boundaries.</desc>
+
+  <defs>
+    <style>
+      .font-sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer editorial/engineering canvas -->
+  <rect x="0" y="0" width="1280" height="860" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="1256" height="836" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="font-sans" font-size="11" font-weight="700" letter-spacing="1.3" fill="#0F766E">REMOVEDOG OSS ARCHITECTURE · @REMOVEDOG/METADATA-INSPECTOR v0.1.0</text>
+  <text x="40" y="72" class="font-sans" font-size="22.5" font-weight="800" fill="#0F172A">Image Container Metadata Anatomy: Where EXIF, XMP, IPTC, AI Prompts &amp; C2PA Live</text>
+  <text x="40" y="96" class="font-sans" font-size="13" font-weight="500" fill="#475569">Byte-stream map across JPEG, PNG, WebP, and ISOBMFF (AVIF / HEIC) matching our audited read-only local container parser</text>
+
+  <!-- Semantic Legend Strip -->
+  <rect x="40" y="110" width="1200" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="56" y="121" width="12" height="12" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="74" y="131" class="font-sans" font-size="11" font-weight="600" fill="#334155">Framing / Pixel Payload</text>
+
+  <rect x="234" y="121" width="12" height="12" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="252" y="131" class="font-sans" font-size="11" font-weight="600" fill="#1E3A8A">EXIF / GPS (TIFF IFD)</text>
+
+  <rect x="412" y="121" width="12" height="12" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+  <text x="430" y="131" class="font-sans" font-size="11" font-weight="600" fill="#4C1D95">XMP &amp; IPTC / DigitalSourceType</text>
+
+  <rect x="646" y="121" width="12" height="12" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+  <text x="664" y="131" class="font-sans" font-size="11" font-weight="600" fill="#92400E">AI Prompt / Text / Comment</text>
+
+  <rect x="866" y="121" width="12" height="12" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+  <text x="884" y="131" class="font-sans" font-size="11" font-weight="600" fill="#115E59">C2PA / JUMBF Structural Markers (Unsigned)</text>
+
+  <!-- ==================== COLUMN 1: JPEG (x=40, w=288) ==================== -->
+  <rect x="40" y="158" width="288" height="484" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <path d="M52,158 H316 A12,12 0 0 1 328,170 V206 H40 V170 A12,12 0 0 1 52,158 Z" fill="#0F172A"/>
+  <text x="56" y="180" class="font-sans" font-size="14.5" font-weight="800" fill="#FFFFFF">JPEG</text>
+  <rect x="206" y="167" width="106" height="19" rx="9.5" fill="#DCFCE7"/>
+  <text x="259" y="180" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#166534">Web + OSS + Ext</text>
+  <text x="56" y="198" class="font-mono" font-size="10" fill="#CBD5E1">SOI FF D8 … segments … EOI FF D9</text>
+
+  <!-- JPEG Block 1: SOI -->
+  <rect x="56" y="216" width="256" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="66" y="236" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">SOI (0xFFD8)</text>
+  <text x="302" y="236" text-anchor="end" class="font-sans" font-size="10" fill="#475569">Start of Image</text>
+
+  <!-- JPEG Block 2: APP1 EXIF -->
+  <rect x="56" y="256" width="256" height="72" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="66" y="273" class="font-mono" font-size="10.5" font-weight="700" fill="#1E3A8A">APP1 (0xFFE1) · Exif\0\0</text>
+  <text x="66" y="290" class="font-sans" font-size="10" fill="#1E40AF">• TIFF (II/MM, 42) → IFD0, ExifIFD, GPSInfo</text>
+  <text x="66" y="305" class="font-sans" font-size="10" fill="#1E40AF">• IFD1 thumb · UserComment (ASCII/UTF-16)</text>
+  <text x="66" y="320" class="font-sans" font-size="10" fill="#1E40AF">• Cyclic IFD guard (depth ≤ 6, ≤ 512 tags)</text>
+
+  <!-- JPEG Block 3: APP1 XMP -->
+  <rect x="56" y="336" width="256" height="56" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="66" y="353" class="font-mono" font-size="10.5" font-weight="700" fill="#4C1D95">APP1 (0xFFE1) · Adobe XMP</text>
+  <text x="66" y="370" class="font-sans" font-size="9.5" fill="#5B21B6">• xap/1.0 &amp; ExtendedXMP (262,144 UTF-16 units)</text>
+  <text x="66" y="385" class="font-sans" font-size="10" fill="#5B21B6">• IPTC DigitalSourceType · CreatorTool · Credit</text>
+
+  <!-- JPEG Block 4: APP13 IPTC-IIM -->
+  <rect x="56" y="400" width="256" height="56" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="66" y="417" class="font-mono" font-size="10.5" font-weight="700" fill="#4C1D95">APP13 (0xFFED) · Photoshop 3.0</text>
+  <text x="66" y="434" class="font-sans" font-size="9.5" fill="#5B21B6">• OSS/Ext: 8BIM 0x0404 IPTC-IIM Record 2</text>
+  <text x="66" y="449" class="font-sans" font-size="9.5" fill="#5B21B6">• Byte-count fallback (OSS/Ext) · Web: count only</text>
+
+  <!-- JPEG Block 5: APP11 JUMBF / C2PA -->
+  <rect x="56" y="464" width="256" height="84" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="66" y="481" class="font-mono" font-size="10.5" font-weight="700" fill="#115E59">APP11 (0xFFEB) · JPEG XT JUMBF</text>
+  <text x="66" y="497" class="font-mono" font-size="9" fill="#0F766E">CI="JP" + En + Z=1 + LBox/XLBox + "jumb"</text>
+  <text x="66" y="513" class="font-sans" font-size="10" fill="#115E59">• Bounded Z=1 jumd UUID &amp; label check:</text>
+  <text x="66" y="527" class="font-sans" font-size="10" fill="#115E59">  c2pa + "c2pa" → Manifest Store marker</text>
+  <text x="66" y="541" class="font-sans" font-size="10" fill="#115E59">  c2ma/c2um or non-C2PA → partial</text>
+
+  <!-- JPEG Block 6: COM -->
+  <rect x="56" y="556" width="256" height="30" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
+  <text x="66" y="575" class="font-mono" font-size="10" font-weight="700" fill="#92400E">COM (0xFFFE)</text>
+  <text x="302" y="575" text-anchor="end" class="font-sans" font-size="10" fill="#92400E">JPEG comment string</text>
+
+  <!-- JPEG Block 7: SOS -> EOI -->
+  <rect x="56" y="594" width="256" height="38" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="66" y="610" class="font-mono" font-size="10" font-weight="700" fill="#334155">SOS (0xFFDA) → EOI (0xFFD9)</text>
+  <text x="66" y="625" class="font-sans" font-size="9.5" fill="#475569">Progressive scan walk · post-EOI = partial</text>
+
+
+  <!-- ==================== COLUMN 2: PNG (x=344, w=288) ==================== -->
+  <rect x="344" y="158" width="288" height="484" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <path d="M356,158 H620 A12,12 0 0 1 632,170 V206 H344 V170 A12,12 0 0 1 356,158 Z" fill="#0F172A"/>
+  <text x="360" y="180" class="font-sans" font-size="14.5" font-weight="800" fill="#FFFFFF">PNG</text>
+  <rect x="510" y="167" width="106" height="19" rx="9.5" fill="#DCFCE7"/>
+  <text x="563" y="180" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#166534">Web + OSS + Ext</text>
+  <text x="360" y="198" class="font-mono" font-size="10" fill="#CBD5E1">89 50 4E 47 0D 0A 1A 0A · CRC32</text>
+
+  <!-- PNG Block 1: Signature + IHDR -->
+  <rect x="360" y="216" width="256" height="42" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="370" y="233" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">Signature + IHDR</text>
+  <text x="370" y="249" class="font-sans" font-size="9.5" fill="#475569">IEEE 802.3 CRC32 verified on every chunk</text>
+
+  <!-- PNG Block 2: eXIf -->
+  <rect x="360" y="266" width="256" height="56" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="370" y="283" class="font-mono" font-size="10.5" font-weight="700" fill="#1E3A8A">eXIf · Raw TIFF/EXIF Chunk</text>
+  <text x="370" y="300" class="font-sans" font-size="10" fill="#1E40AF">• Camera, serial, UserComment, GPSInfo</text>
+  <text x="370" y="315" class="font-sans" font-size="10" fill="#1E40AF">• Parsed by bounded parseTiff() IFD walker</text>
+
+  <!-- PNG Block 3: tEXt / zTXt / iTXt AI prompts -->
+  <rect x="360" y="330" width="256" height="94" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+  <text x="370" y="347" class="font-mono" font-size="10.5" font-weight="700" fill="#92400E">tEXt / zTXt / iTXt · AI Prompts</text>
+  <text x="370" y="364" class="font-sans" font-size="10" fill="#78350F">• ComfyUI: prompt &amp; workflow JSON</text>
+  <text x="370" y="379" class="font-sans" font-size="10" fill="#78350F">• AUTOMATIC1111 / SD: parameters</text>
+  <text x="370" y="394" class="font-sans" font-size="10" fill="#78350F">• NovelAI: Software / Source text chunks</text>
+  <text x="370" y="411" class="font-mono" font-size="9.5" font-weight="600" fill="#92400E">fflate Unzlib 256B bursts (≤ 1 MiB cap)</text>
+
+  <!-- PNG Block 4: XML:com.adobe.xmp -->
+  <rect x="360" y="432" width="256" height="54" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="370" y="449" class="font-mono" font-size="10.5" font-weight="700" fill="#4C1D95">iTXt/tEXt · XML:com.adobe.xmp</text>
+  <text x="370" y="466" class="font-sans" font-size="10" fill="#5B21B6">• Extracts IPTC DigitalSourceType,</text>
+  <text x="370" y="480" class="font-sans" font-size="10" fill="#5B21B6">  CreatorTool, Credit &amp; C2PAReference</text>
+
+  <!-- PNG Block 5: caBX -->
+  <rect x="360" y="494" width="256" height="54" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="370" y="511" class="font-mono" font-size="10.5" font-weight="700" fill="#115E59">caBX · Native C2PA Chunk</text>
+  <text x="370" y="528" class="font-sans" font-size="10" fill="#115E59">• Embedded C2PA JUMBF container marker</text>
+  <text x="370" y="542" class="font-sans" font-size="10" fill="#115E59">• Structural marker (sig not validated)</text>
+
+  <!-- PNG Block 6: tIME -->
+  <rect x="360" y="556" width="256" height="30" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
+  <text x="370" y="575" class="font-mono" font-size="10" font-weight="700" fill="#92400E">tIME (7B UTC)</text>
+  <text x="606" y="575" text-anchor="end" class="font-mono" font-size="9.5" fill="#92400E">YYYY-MM-DDTHH:MM:SSZ</text>
+
+  <!-- PNG Block 7: IDAT -> IEND -->
+  <rect x="360" y="594" width="256" height="38" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="370" y="610" class="font-mono" font-size="10" font-weight="700" fill="#334155">IDAT Image Data → IEND</text>
+  <text x="370" y="625" class="font-sans" font-size="9.5" fill="#475569">Trailing post-IEND bytes flagged partial</text>
+
+
+  <!-- ==================== COLUMN 3: WebP (x=648, w=288) ==================== -->
+  <rect x="648" y="158" width="288" height="484" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <path d="M660,158 H924 A12,12 0 0 1 936,170 V206 H648 V170 A12,12 0 0 1 660,158 Z" fill="#0F172A"/>
+  <text x="664" y="180" class="font-sans" font-size="14.5" font-weight="800" fill="#FFFFFF">WebP</text>
+  <rect x="814" y="167" width="106" height="19" rx="9.5" fill="#DCFCE7"/>
+  <text x="867" y="180" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#166534">Web + OSS + Ext</text>
+  <text x="664" y="198" class="font-mono" font-size="10" fill="#CBD5E1">RIFF + 4B LE size + WEBP</text>
+
+  <!-- WebP Block 1: RIFF / VP8X -->
+  <rect x="664" y="216" width="256" height="50" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="674" y="233" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">RIFF / WEBP · VP8X Header</text>
+  <text x="674" y="249" class="font-sans" font-size="9.5" fill="#475569">Strict length check (size + 8 === bytes)</text>
+  <text x="674" y="261" class="font-sans" font-size="9.5" fill="#475569">4CC chunks even-padded (len + len % 2)</text>
+
+  <!-- WebP Block 2: EXIF -->
+  <rect x="664" y="274" width="256" height="68" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="674" y="291" class="font-mono" font-size="10.5" font-weight="700" fill="#1E3A8A">EXIF · RIFF Metadata Chunk</text>
+  <text x="674" y="308" class="font-sans" font-size="10" fill="#1E40AF">• Strips optional 6B Exif\0\0 prefix</text>
+  <text x="674" y="323" class="font-sans" font-size="10" fill="#1E40AF">• Camera, GPS, Serial, UserComment</text>
+  <text x="674" y="337" class="font-sans" font-size="10" fill="#1E40AF">• Cyclic-guarded parseTiff() IFD walker</text>
+
+  <!-- WebP Block 3: XMP  -->
+  <rect x="664" y="350" width="256" height="68" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="674" y="367" class="font-mono" font-size="10.5" font-weight="700" fill="#4C1D95">XMP  (4CC) · XMP Packet</text>
+  <text x="674" y="384" class="font-sans" font-size="9.5" fill="#5B21B6">• Raw XMP (262,144 UTF-16 code units scan)</text>
+  <text x="674" y="399" class="font-sans" font-size="10" fill="#5B21B6">• Extracts IPTC DigitalSourceType</text>
+  <text x="674" y="413" class="font-sans" font-size="10" fill="#5B21B6">• XMP C2PAReference kept separate</text>
+
+  <!-- WebP Block 4: C2PA -->
+  <rect x="664" y="426" width="256" height="72" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="674" y="443" class="font-mono" font-size="10.5" font-weight="700" fill="#115E59">C2PA · RIFF Provenance Chunk</text>
+  <text x="674" y="460" class="font-sans" font-size="10" fill="#115E59">• Native WebP C2PA candidate marker</text>
+  <text x="674" y="475" class="font-sans" font-size="10" fill="#115E59">• Cryptographic signature not validated</text>
+  <text x="674" y="490" class="font-sans" font-size="10" fill="#0F766E">• OSS/Ext: C2PA · Web: unparsed chunk</text>
+
+  <!-- WebP Block 5: Ancillary -->
+  <rect x="664" y="506" width="256" height="52" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="674" y="523" class="font-mono" font-size="10" font-weight="700" fill="#475569">Other RIFF Chunks (ICCP, ANIM…)</text>
+  <text x="674" y="538" class="font-sans" font-size="9.5" fill="#64748B">Reported as Unparsed WebP + byte len</text>
+  <text x="674" y="551" class="font-sans" font-size="9.5" fill="#64748B">Marks honest status: "partial"</text>
+
+  <!-- WebP Block 6: VP8/VP8L/ALPH -->
+  <rect x="664" y="566" width="256" height="66" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="674" y="586" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">VP8  / VP8L / ALPH</text>
+  <text x="674" y="603" class="font-sans" font-size="10" fill="#475569">Lossy, lossless, or alpha image bitstream</text>
+  <text x="674" y="619" class="font-sans" font-size="9.5" fill="#64748B">Zero pixel decoding or modification</text>
+
+
+  <!-- ==================== COLUMN 4: ISOBMFF AVIF/HEIC (x=952, w=288) ==================== -->
+  <rect x="952" y="158" width="288" height="484" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <path d="M964,158 H1228 A12,12 0 0 1 1240,170 V206 H952 V170 A12,12 0 0 1 964,158 Z" fill="#1E293B"/>
+  <text x="968" y="180" class="font-sans" font-size="14" font-weight="800" fill="#FFFFFF">ISOBMFF (AVIF/HEIC)</text>
+  <rect x="1132" y="167" width="94" height="19" rx="9.5" fill="#FEF3C7"/>
+  <text x="1179" y="180" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#92400E">OSS + Ext Only</text>
+  <text x="968" y="198" class="font-mono" font-size="10" fill="#CBD5E1">Box tree: ftyp → meta → mdat</text>
+
+  <!-- ISOBMFF Block 1: ftyp -->
+  <rect x="968" y="216" width="256" height="46" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="978" y="232" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">ftyp · Brand Detection</text>
+  <text x="978" y="246" class="font-sans" font-size="9.5" fill="#475569">AVIF (avif/avis/MA1B) checked before mif1</text>
+  <text x="978" y="257" class="font-sans" font-size="9.5" fill="#475569">HEIC/HEIF: heic, heix, hevc, mif1, msf1</text>
+
+  <!-- ISOBMFF Block 2: meta / iinf / iloc -->
+  <rect x="968" y="268" width="256" height="64" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1"/>
+  <text x="978" y="284" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">meta → iinf (infe v2/3) + iloc</text>
+  <text x="978" y="300" class="font-sans" font-size="10" fill="#475569">• Resolves file &amp; idat item extents (v0–v2)</text>
+  <text x="978" y="314" class="font-sans" font-size="10" fill="#475569">• Caps: ≤256 boxes, ≤512 items, ≤4 MiB</text>
+  <text x="978" y="327" class="font-sans" font-size="9.5" fill="#64748B">• External dataRef (≠0) never fetched</text>
+
+  <!-- ISOBMFF Block 3: Exif item -->
+  <rect x="968" y="338" width="256" height="50" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="978" y="354" class="font-mono" font-size="10.5" font-weight="700" fill="#1E3A8A">Exif Item (4B tiffOffset + TIFF)</text>
+  <text x="978" y="369" class="font-sans" font-size="9.5" fill="#1E40AF">• iloc byte read → bounds-checked TIFF offset</text>
+  <text x="978" y="382" class="font-sans" font-size="9.5" fill="#1E40AF">• Camera, GPS, serial via parseTiff()</text>
+
+  <!-- ISOBMFF Block 4: XMP (mime item vs uuid box) -->
+  <rect x="968" y="394" width="256" height="54" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="978" y="410" class="font-mono" font-size="10" font-weight="700" fill="#4C1D95">XMP · mime item &amp; uuid box</text>
+  <text x="978" y="426" class="font-sans" font-size="9.5" fill="#5B21B6">• mime item (rdf+xml/xmp) read via iloc</text>
+  <text x="978" y="440" class="font-sans" font-size="9.5" fill="#5B21B6">• uuid box (be7acfcb…) in top-level / meta</text>
+
+  <!-- ISOBMFF Block 5: C2PA / JUMBF Boxes vs iinf Items -->
+  <rect x="968" y="454" width="256" height="104" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="978" y="470" class="font-mono" font-size="10" font-weight="700" fill="#115E59">C2PA / JUMBF · Boxes vs iinf Items</text>
+  <text x="978" y="486" class="font-sans" font-size="9.5" fill="#115E59">• Boxes (top-level/meta): uuid (d8fec3d6…),</text>
+  <text x="978" y="499" class="font-sans" font-size="9.5" fill="#115E59">  c2pa box, &amp; jumb box (bounded jumd check)</text>
+  <text x="978" y="514" class="font-sans" font-size="9.5" fill="#115E59">• Typed C2PA iinf items (c2pa/mime/uri):</text>
+  <text x="978" y="527" class="font-sans" font-size="9.5" fill="#115E59">  structural candidate (no iloc byte read)</text>
+  <text x="978" y="542" class="font-sans" font-size="9.5" fill="#0F766E">• Generic JUMBF items: iloc read + jumd</text>
+
+  <!-- ISOBMFF Block 6: mdat / moov -->
+  <rect x="968" y="564" width="256" height="68" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="978" y="580" class="font-mono" font-size="10.5" font-weight="700" fill="#334155">mdat · Encoded AV1 / HEVC Data</text>
+  <text x="978" y="596" class="font-sans" font-size="9.5" fill="#475569">• Sequence moov tracks marked partial</text>
+  <text x="978" y="610" class="font-sans" font-size="9.5" fill="#92400E">• Live web tool (/tools/metadata-inspector)</text>
+  <text x="978" y="623" class="font-sans" font-size="9.5" fill="#92400E">  returns partial for AVIF/HEIC locally</text>
+
+
+  <!-- ==================== BOTTOM STRIP: BOUNDS & NON-SCOPE ==================== -->
+  <!-- Left Card: Deterministic Safety Bounds -->
+  <rect x="40" y="656" width="592" height="148" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="40" y="656" width="5" height="148" rx="2.5" fill="#0F766E"/>
+  <text x="58" y="679" class="font-sans" font-size="13" font-weight="800" fill="#0F172A">Deterministic Safety Guards · oss/metadata-inspector@0.1.0 (96/100 PASS)</text>
+  <text x="58" y="702" class="font-sans" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#0F172A">Hard resource caps:</tspan> 30 MiB maxFileBytes · 512 maxFields · 4,096 chars maxValueLength</text>
+  <text x="58" y="723" class="font-sans" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#0F172A">PNG bomb defense:</tspan> IEEE 802.3 CRC32 per chunk · fflate Unzlib 256B bursts (1 MiB limit)</text>
+  <text x="58" y="744" class="font-sans" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#0F172A">TIFF/XMP bounds:</tspan> Cyclic IFD (≤6) · 0-denom → unknown · 262,144 UTF-16 code-unit XMP</text>
+  <text x="58" y="765" class="font-sans" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#0F172A">Honest execution:</tspan> Read-only · 0 network calls · 1 dep (fflate) · complete | partial | error</text>
+  <text x="58" y="788" class="font-mono" font-size="10" fill="#0F766E">CLI CI flags: --summary --json --fail-on-gps --fail-on-metadata --fail-on-partial</text>
+
+  <!-- Right Card: Non-Scope Boundaries -->
+  <rect x="648" y="656" width="592" height="148" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+  <rect x="648" y="656" width="5" height="148" rx="2.5" fill="#D97706"/>
+  <text x="666" y="679" class="font-sans" font-size="13" font-weight="800" fill="#92400E">Explicitly Outside Container Inspection (Not Validated or Detected Locally)</text>
+  <text x="666" y="702" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">No crypto C2PA check:</tspan> Structural markers only; use c2patool for COSE &amp; CA trust anchors.</text>
+  <text x="666" y="723" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">C2PA ≠ AI-generated:</tspan> Hardware cameras also embed C2PA; never sets AI flag alone.</text>
+  <text x="666" y="744" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">Pixel watermarks &amp; stego:</tspan> SynthID &amp; NovelAI alpha steganography live in pixel data.</text>
+  <text x="666" y="765" class="font-sans" font-size="10.5" fill="#78350F">• <tspan font-weight="700">No AI probability score:</tspan> fieldCount: 0 means no parsed fields — never proof of origin.</text>
+  <text x="666" y="788" class="font-sans" font-size="10.5" font-weight="600" fill="#92400E">Surface note: Web tool runs narrower JPEG/PNG/WebP parser; OSS &amp; MV3 ext add AVIF/HEIC.</text>
+
+  <!-- Footer -->
+  <text x="40" y="831" class="font-sans" font-size="10" font-weight="700" fill="#0F172A">Source: RemoveDog OSS (<tspan class="font-mono" fill="#1D4ED8">github.com/0xDrummer/metadata-inspector</tspan> · <tspan class="font-mono" fill="#1D4ED8">remove.dog/tools/metadata-inspector</tspan>)</text>
+  <text x="1240" y="831" text-anchor="end" class="font-sans" font-size="10" fill="#475569">Diagram: CC BY 4.0 · Code: MIT · v0.1.0 (21/21 tests + 8/8 JUMBF controls)</text>
+</svg>

@@ -2,16 +2,44 @@
 
 [![Fixtures License: CC0-1.0](https://img.shields.io/badge/Fixtures-CC0--1.0-lightgrey.svg)](./LICENSE-FIXTURES)
 [![Scripts License: MIT](https://img.shields.io/badge/Scripts-MIT-blue.svg)](./LICENSE-CODE)
+[![Charts License: CC BY 4.0](https://img.shields.io/badge/Charts-CC%20BY%204.0-orange.svg)](./charts/LICENSE-CHARTS)
 [![Corpus: 10 Synthetic Images](https://img.shields.io/badge/Fixtures-10%20Synthetic%20JPG%2FPNG-brightgreen.svg)](#fixture-inventory)
 [![Verification: Offline Reproducible](https://img.shields.io/badge/Verification-Offline%20Docker-informational.svg)](#offline-reproduction)
 
-Open, reproducible synthetic image test corpus and offline verification harness for auditing how image pipelines, publishing tools, social networks, and ecommerce platforms handle **C2PA Content Credentials**, **IPTC `DigitalSourceType`**, **XMP**, **EXIF/GPS privacy fields**, and **AI generation prompt chunks**.
+Open, reproducible synthetic image test corpus, offline verification harness, and publication-ready architecture/inventory charts for auditing how image pipelines, publishing tools, social networks, and ecommerce platforms handle **C2PA Content Credentials**, **IPTC `DigitalSourceType`**, **XMP**, **EXIF/GPS privacy fields**, and **AI generation prompt chunks**.
 
 Published for journalists, researchers, standards engineers, and platform integrity teams studying metadata transparency and privacy hygiene.
 
-- **Platform Policy Matrix**: [RemoveDog AI Metadata & Platform Policy Tracker](https://remove.dog/policy-tracker)
+- **Study #1 Methodology & Corpus Hub (Live Pre-Collection Preview — `0/12` empirical results pending Dec 17–30, 2026)**: [2026 AI Provenance & Metadata Survival Index](https://remove.dog/research/2026-ai-provenance-survival-index)
+- **71-Entity Policy Inventory (Live + JSON/CSV)**: [RemoveDog AI Metadata & C2PA Policy Tracker](https://remove.dog/policy-tracker) ([JSON](https://remove.dog/policy-tracker.json) · [CSV](https://remove.dog/policy-tracker.csv))
 - **Browser-Local Inspector (Zero Upload, JPEG/PNG/WebP)**: [RemoveDog Metadata Inspector](https://remove.dog/tools/metadata-inspector) *(parses JPEG, PNG, and WebP locally in the browser; HEIC and AVIF return a `partial` result locally; container visibility only—no C2PA cryptographic signature verification, AI probability scoring, or invisible watermark detection)*
 - **Standalone Open-Source Inspector Library & CLI**: [0xDrummer/metadata-inspector](https://github.com/0xDrummer/metadata-inspector) *(MIT TypeScript package & CLI supporting JPEG, PNG, WebP, AVIF, and HEIC/HEIF)*
+
+> **Immutability Note (`v0.1.0`):** The [`v0.1.0`](https://github.com/0xDrummer/ai-provenance-test-corpus/releases/tag/v0.1.0) release tag and all 10 `CC0-1.0` fixtures under `fixtures/` remain completely untouched so `--branch v0.1.0` checksums and verification hashes remain bit-for-bit immutable. The `charts/` directory and Study #1 links were added on `main`.
+
+---
+
+## Study #1 Visuals (`CC BY 4.0`)
+
+Both self-contained XML SVGs in [`charts/`](./charts/) contain zero scripts, zero `<foreignObject>` tags, and zero external font/image requests. Journalists and bloggers are welcome to self-host the SVGs (or rasterize to 2× PNG).
+
+### 1. 71-Entity AI Metadata & C2PA Policy Inventory (`charts/policy-breakdown-71.svg`)
+
+![Bar chart of 71 verified platforms and AI tools in the RemoveDog AI Metadata & C2PA Policy Tracker: 17 disclosure or AI labeling, 12 documented technical provenance (7 citing C2PA overall: 6 AI tools plus LinkedIn), and 42 workflow guides only. Empirical platform testing is pending Dec 2026–Jan 2027.](./charts/policy-breakdown-71.svg)
+
+- **File**: [`charts/policy-breakdown-71.svg`](./charts/policy-breakdown-71.svg) (`1200×760`, `20,366` bytes)
+- **SHA-256**: `3330c6ae718a784f4866037ef76b150c8f47f16249b70184820926bab4c2b6a2`
+- **Scope**: Official vendor-documentation audit of **71 entities** (`32` platforms + `39` AI tools; `70` verified `2026-11-03`, `1` [Google Merchant Center] verified `2026-12-09`) — **17 (`23.9%`)** disclosure/labeling, **12 (`16.9%`)** documented technical provenance (`7` citing C2PA overall: `6` AI tools + `LinkedIn`), **42 (`59.2%`)** upload/export workflow guides only. **`0 / 12` platforms empirically measured yet** (Snapshot 1 scheduled `2026-12-17`–`2026-12-30 UTC`; Snapshot 2 scheduled `2027-01-01 08:00 UTC`–`2027-01-06 UTC`; empirical report scheduled `2027-01-10 14:00 UTC`).
+
+### 2. Image Container Metadata Anatomy (`charts/container-metadata-anatomy.svg`)
+
+![Technical architecture diagram comparing container metadata locations across JPEG (APP1 EXIF/XMP, APP13 Photoshop 8BIM 0x0404 IPTC-IIM, APP11 JPEG XT JUMBF c2pa/c2ma/c2um, COM), PNG (eXIf, tEXt/zTXt/iTXt prompt chunks, XML:com.adobe.xmp, caBX, tIME), WebP (EXIF, XMP, C2PA RIFF chunks), and ISOBMFF AVIF/HEIC (ftyp, meta/iinf/iloc Exif and mime XMP items, uuid/c2pa/jumb boxes), alongside parser limits and out-of-scope boundaries.](./charts/container-metadata-anatomy.svg)
+
+- **File**: [`charts/container-metadata-anatomy.svg`](./charts/container-metadata-anatomy.svg) (`1280×860`, `24,083` bytes)
+- **SHA-256**: `78199b188cd33a76ac655dd9772dae9fa38eb37e1fa3bc76a2a0010ab90dbe1c`
+- **Scope**: Matches [`0xDrummer/metadata-inspector@0.1.0`](https://github.com/0xDrummer/metadata-inspector) container parsing architecture across JPEG, PNG, WebP, and ISOBMFF (`AVIF`/`HEIC`), plus explicit out-of-scope boundaries (no cryptographic C2PA validation or invisible pixel watermarks such as SynthID).
+
+> **CC BY 4.0 Attribution vs. Optional Hyperlinks:** Under [`charts/LICENSE-CHARTS`](./charts/LICENSE-CHARTS) (`CC BY 4.0`), reuse of `charts/*.svg` requires credit (e.g., `RemoveDog`), a reference/link to CC BY 4.0, and noting any modifications. **An SEO hyperlink/backlink to `remove.dog` is strictly optional** — plain-text attribution (`RemoveDog · remove.dog/research/2026-ai-provenance-survival-index`) satisfies CC BY 4.0.
 
 ---
 
@@ -160,18 +188,21 @@ docker run --rm \
 ## Methodological Scope & Explicit Non-Claims
 
 - **SHA-256 scope:** SHA-256 digests establish byte identity of these fixtures (and any captured output files after capture) only; they do not establish collection provenance of external captures.
-- **No empirical platform findings published in `v0.1.0`:** This `v0.1.0` release publishes the verified `CC0-1.0` synthetic test corpus and offline harness only. Empirical cross-platform measurement snapshots are conducted separately and have not yet been published in this repository.
+- **No empirical platform findings published yet (`0/12`):** Both the immutable `v0.1.0` corpus release and the live [Study #1 methodology preview](https://remove.dog/research/2026-ai-provenance-survival-index) contain **zero empirical platform survival results**. Snapshot 1 (`pre_effective_baseline_2026_12`) is scheduled for **`2026-12-17`–`2026-12-30 UTC`**, Snapshot 2 (`post_jan1_followup_2027_01`) for **`2027-01-01 08:00 UTC`–`2027-01-06 UTC`**, and public empirical publication for **`2027-01-10 14:00 UTC`**.
 - **No legal determinations:** Any observations produced by this harness measure container-level metadata behavior on tested surfaces only—never legal compliance or statutory determinations.
 - **No invisible-watermark or AI-classifier coverage:** This corpus evaluates standard container metadata (C2PA/JUMBF, IPTC, XMP, EXIF, PNG text chunks). It does not evaluate pixel-level invisible watermarks (such as SynthID) or statistical AI image classifiers.
-- **DOI notice:** No permanent Zenodo DOI is claimed for `v0.1.0`.
+- **DOI notice:** No permanent Zenodo DOI is claimed unless formally minted and linked on a release page.
 
 ---
 
 ## Licensing
 
-This repository uses dual licensing to maximize reuse for both researchers and developers:
+This repository separates licensing cleanly by artifact type:
 
-- **Synthetic test fixtures & manifests (`fixtures/**`)**: Dedicated to the public domain under **CC0 1.0 Universal** — see [`LICENSE-FIXTURES`](./LICENSE-FIXTURES).
-- **Generator & verification scripts (`scripts/**`)**: Licensed under the **MIT License** © 2026 [Vitamin Creative Lab Limited](https://remove.dog/) — see [`LICENSE-CODE`](./LICENSE-CODE).
+| Artifact Path | License | License Requirement | Hyperlink to `remove.dog` |
+| --- | :---: | --- | :---: |
+| **`fixtures/**`** *(10 synthetic fixtures & manifests)* | **CC0 1.0 Universal** ([`LICENSE-FIXTURES`](./LICENSE-FIXTURES)) | None (public domain dedication) | Strictly optional |
+| **`scripts/**`** *(generator & verifier scripts)* | **MIT License** ([`LICENSE-CODE`](./LICENSE-CODE)) | Retain copyright (`Vitamin Creative Lab Limited`) & MIT permission notice | Not required |
+| **`charts/*.svg`** *(2 editorial/architecture SVGs)* | **CC BY 4.0** ([`charts/LICENSE-CHARTS`](./charts/LICENSE-CHARTS)) | Give credit (e.g., `RemoveDog`), reference CC BY 4.0, and indicate if modified | **Strictly optional** *(plain-text credit satisfies CC BY 4.0)* |
 
 Maintained by **Vitamin Creative Lab Limited** ([remove.dog](https://remove.dog/) · `support@remove.dog`).

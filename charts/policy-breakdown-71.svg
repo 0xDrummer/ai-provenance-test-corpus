@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">AI Metadata and C2PA Policy Inventory Across 71 Platforms and AI Tools</title>
+  <desc id="chart-desc">Official published policy inventory of 71 verified entities from remove.dog/policy-tracker: 32 platforms (12 commerce, 20 social) and 39 AI tools (30 generators, 9 editors), partitioned into 17 disclosure/labeling (23.9%), 12 documented provenance (16.9%), and 42 workflow guide only (59.2%). All 71 rows are documentation audits verified 2026-11-03 to 2026-12-09; empirical platform survival study is pending Dec 2026–Jan 2027.</desc>
+
+  <defs>
+    <style>
+      .font-sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer editorial canvas -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="1176" height="736" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="45" class="font-sans" font-size="11" font-weight="700" letter-spacing="1.3" fill="#0F766E">REMOVEDOG RESEARCH · OFFICIAL DOCUMENTATION AUDIT</text>
+  <text x="40" y="74" class="font-sans" font-size="23" font-weight="800" fill="#0F172A">AI Metadata &amp; C2PA Policy Inventory Across 71 Platforms and AI Tools</text>
+  <text x="40" y="98" class="font-sans" font-size="13.5" font-weight="500" fill="#475569">Official Published Policy Inventory (Empirical Platform Survival Study Pending Dec 2026–Jan 2027)</text>
+
+  <!-- Top-right N badge -->
+  <rect x="928" y="38" width="232" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1044" y="63" text-anchor="middle" class="font-sans" font-size="16" font-weight="800" fill="#0F172A">N = 71 Verified Entities</text>
+  <text x="1044" y="83" text-anchor="middle" class="font-sans" font-size="12" font-weight="600" fill="#475569">32 Platforms · 39 AI Tools</text>
+
+  <!-- KPI Strip (4 cards: x=40, 324, 608, 892; width=268; gap=16) -->
+  <!-- KPI 1: Total -->
+  <rect x="40" y="118" width="268" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="118" width="5" height="76" rx="2.5" fill="#0F172A"/>
+  <text x="58" y="138" class="font-sans" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#64748B">TOTAL VERIFIED ENTITIES</text>
+  <text x="58" y="168" class="font-sans" font-size="25" font-weight="800" fill="#0F172A">71</text>
+  <text x="98" y="166" class="font-sans" font-size="12" font-weight="600" fill="#475569">100% docs audit</text>
+  <text x="58" y="185" class="font-sans" font-size="10.5" fill="#64748B">12 commerce · 20 social · 30 gen · 9 editors</text>
+
+  <!-- KPI 2: Disclosure -->
+  <rect x="324" y="118" width="268" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="324" y="118" width="5" height="76" rx="2.5" fill="#1D4ED8"/>
+  <text x="342" y="138" class="font-sans" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#1E3A8A">DISCLOSURE &amp; AI LABELING</text>
+  <text x="342" y="168" class="font-sans" font-size="25" font-weight="800" fill="#1D4ED8">17</text>
+  <text x="382" y="166" class="font-sans" font-size="13" font-weight="700" fill="#1E3A8A">23.9%</text>
+  <text x="342" y="185" class="font-sans" font-size="10.5" fill="#475569">9 active AI labeling + 8 disclosure rules</text>
+
+  <!-- KPI 3: Provenance -->
+  <rect x="608" y="118" width="268" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="608" y="118" width="5" height="76" rx="2.5" fill="#0F766E"/>
+  <text x="626" y="138" class="font-sans" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#115E59">DOCUMENTED PROVENANCE</text>
+  <text x="626" y="168" class="font-sans" font-size="25" font-weight="800" fill="#0F766E">12</text>
+  <text x="666" y="166" class="font-sans" font-size="13" font-weight="700" fill="#115E59">16.9%</text>
+  <text x="626" y="185" class="font-sans" font-size="10.5" fill="#475569">1 platform (LinkedIn) + 11 AI tools (7 C2PA)</text>
+
+  <!-- KPI 4: Workflow -->
+  <rect x="892" y="118" width="268" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="892" y="118" width="5" height="76" rx="2.5" fill="#64748B"/>
+  <text x="910" y="138" class="font-sans" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#475569">WORKFLOW GUIDE ONLY</text>
+  <text x="910" y="168" class="font-sans" font-size="25" font-weight="800" fill="#475569">42</text>
+  <text x="950" y="166" class="font-sans" font-size="13" font-weight="700" fill="#334155">59.2%</text>
+  <text x="910" y="185" class="font-sans" font-size="10.5" fill="#64748B">14 platforms + 28 AI tools (no AI schema cited)</text>
+
+  <!-- Left Main Panel: Entity Breakdown by Kind & Cohort -->
+  <rect x="40" y="210" width="690" height="438" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="62" y="238" class="font-sans" font-size="15" font-weight="800" fill="#0F172A">Entity Breakdown by Cohort &amp; Policy Category</text>
+  <text x="62" y="256" class="font-sans" font-size="11.5" fill="#64748B">Mutually exclusive 3-bucket partition (disclosure / provenance / workflow) · N = 71</text>
+
+  <!-- Legend -->
+  <rect x="62" y="269" width="12" height="12" rx="3" fill="#1D4ED8"/>
+  <text x="80" y="279" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Disclosure / Labeling (17)</text>
+  <rect x="240" y="269" width="12" height="12" rx="3" fill="#0F766E"/>
+  <text x="258" y="279" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Provenance (12)</text>
+  <rect x="372" y="269" width="12" height="12" rx="3" fill="#94A3B8"/>
+  <text x="390" y="279" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Workflow Only (42)</text>
+  <text x="710" y="279" text-anchor="end" class="font-mono" font-size="10.5" font-weight="700" fill="#64748B">D / P / W</text>
+
+  <!-- Section A: Top-Level Rollup (Platforms 32 vs AI Tools 39; scale 10px per entity, x=220..620) -->
+  <text x="62" y="305" class="font-sans" font-size="10" font-weight="700" letter-spacing="0.8" fill="#64748B">BY ENTITY KIND (SCALE: 0–40 ENTITIES)</text>
+
+  <!-- Gridlines Section A -->
+  <line x1="220" y1="313" x2="220" y2="383" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="320" y1="313" x2="320" y2="383" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="420" y1="313" x2="420" y2="383" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="520" y1="313" x2="520" y2="383" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="620" y1="313" x2="620" y2="383" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Bar A1: Platforms (32 = 17 D + 1 P + 14 W) -->
+  <text x="208" y="337" text-anchor="end" class="font-sans" font-size="12.5" font-weight="700" fill="#0F172A">Platforms (32)</text>
+  <rect x="220" y="319" width="170" height="26" rx="3" fill="#1D4ED8"/>
+  <rect x="390" y="319" width="10" height="26" fill="#0F766E"/>
+  <rect x="400" y="319" width="140" height="26" rx="3" fill="#94A3B8"/>
+  <text x="305" y="336" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">17</text>
+  <text x="470" y="336" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">14</text>
+  <text x="710" y="336" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#334155">17 / 1 / 14</text>
+
+  <!-- Bar A2: AI Tools (39 = 0 D + 11 P + 28 W) -->
+  <text x="208" y="371" text-anchor="end" class="font-sans" font-size="12.5" font-weight="700" fill="#0F172A">AI Tools (39)</text>
+  <rect x="220" y="353" width="110" height="26" rx="3" fill="#0F766E"/>
+  <rect x="330" y="353" width="280" height="26" rx="3" fill="#94A3B8"/>
+  <text x="275" y="370" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">11</text>
+  <text x="470" y="370" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">28</text>
+  <text x="710" y="370" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#334155">0 / 11 / 28</text>
+
+  <!-- Axis ticks Section A -->
+  <text x="220" y="396" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">0</text>
+  <text x="320" y="396" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">10</text>
+  <text x="420" y="396" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">20</text>
+  <text x="520" y="396" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">30</text>
+  <text x="620" y="396" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">40</text>
+
+  <!-- Divider -->
+  <line x1="62" y1="408" x2="710" y2="408" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Section B: Four Entity Cohorts (scale 13px per entity, 0..30 => x=220..610) -->
+  <text x="62" y="427" class="font-sans" font-size="10" font-weight="700" letter-spacing="0.8" fill="#64748B">BY SUBGROUP COHORT (SCALE: 0–30 ENTITIES)</text>
+
+  <!-- Gridlines Section B -->
+  <line x1="220" y1="436" x2="220" y2="604" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="285" y1="436" x2="285" y2="604" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="350" y1="436" x2="350" y2="604" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="415" y1="436" x2="415" y2="604" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="480" y1="436" x2="480" y2="604" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="545" y1="436" x2="545" y2="604" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="610" y1="436" x2="610" y2="604" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Cohort 1: AI Generators (30 = 0 D + 8 P + 22 W) -->
+  <text x="208" y="456" text-anchor="end" class="font-sans" font-size="12.5" font-weight="700" fill="#0F172A">AI Generators (30)</text>
+  <text x="208" y="470" text-anchor="end" class="font-sans" font-size="10" fill="#64748B">ChatGPT, Firefly, ComfyUI…</text>
+  <rect x="220" y="443" width="104" height="29" rx="3" fill="#0F766E"/>
+  <rect x="324" y="443" width="286" height="29" rx="3" fill="#94A3B8"/>
+  <text x="272" y="462" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">8</text>
+  <text x="467" y="462" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">22</text>
+  <text x="710" y="462" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#334155">0 / 8 / 22</text>
+
+  <!-- Cohort 2: Social Platforms (20 = 13 D [9L + 4D] + 1 P + 6 W) -->
+  <text x="208" y="498" text-anchor="end" class="font-sans" font-size="12.5" font-weight="700" fill="#0F172A">Social Platforms (20)</text>
+  <text x="208" y="512" text-anchor="end" class="font-sans" font-size="10" fill="#1D4ED8">9 labeling + 4 disclosure</text>
+  <rect x="220" y="485" width="169" height="29" rx="3" fill="#1D4ED8"/>
+  <line x1="337" y1="487" x2="337" y2="512" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="389" y="485" width="13" height="29" fill="#0F766E"/>
+  <rect x="402" y="485" width="78" height="29" rx="3" fill="#94A3B8"/>
+  <text x="278" y="504" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FFFFFF">9L</text>
+  <text x="363" y="504" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FFFFFF">4D</text>
+  <text x="441" y="504" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="710" y="504" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#334155">13 / 1 / 6</text>
+
+  <!-- Cohort 3: Commerce Platforms (12 = 4 D + 0 P + 8 W) -->
+  <text x="208" y="540" text-anchor="end" class="font-sans" font-size="12.5" font-weight="700" fill="#0F172A">Commerce Platforms (12)</text>
+  <text x="208" y="554" text-anchor="end" class="font-sans" font-size="10" fill="#64748B">Etsy, Amazon, GMC, TikTok Shop</text>
+  <rect x="220" y="527" width="52" height="29" rx="3" fill="#1D4ED8"/>
+  <rect x="272" y="527" width="104" height="29" rx="3" fill="#94A3B8"/>
+  <text x="246" y="546" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="324" y="546" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">8</text>
+  <text x="710" y="546" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#334155">4 / 0 / 8</text>
+
+  <!-- Cohort 4: AI Editors (9 = 0 D + 3 P + 6 W) -->
+  <text x="208" y="582" text-anchor="end" class="font-sans" font-size="12.5" font-weight="700" fill="#0F172A">AI Editors (9)</text>
+  <text x="208" y="596" text-anchor="end" class="font-sans" font-size="10" fill="#64748B">Photoshop, Lightroom, Designer…</text>
+  <rect x="220" y="569" width="39" height="29" rx="3" fill="#0F766E"/>
+  <rect x="259" y="569" width="78" height="29" rx="3" fill="#94A3B8"/>
+  <text x="239.5" y="588" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="298" y="588" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="710" y="588" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#334155">0 / 3 / 6</text>
+
+  <!-- Axis ticks Section B -->
+  <text x="220" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">0</text>
+  <text x="285" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">5</text>
+  <text x="350" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">10</text>
+  <text x="415" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">15</text>
+  <text x="480" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">20</text>
+  <text x="545" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">25</text>
+  <text x="610" y="618" text-anchor="middle" class="font-mono" font-size="10" fill="#94A3B8">30</text>
+
+  <text x="62" y="637" class="font-sans" font-size="10" fill="#64748B">Note: 9L + 4D = 9 active AI labeling + 4 disclosure policies on Social (17 disclosure total). LinkedIn = sole platform in provenance (1).</text>
+
+  <!-- Right Panel: Documented Technical & Policy Signals (Multi-label) -->
+  <rect x="746" y="210" width="414" height="438" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="768" y="238" class="font-sans" font-size="15" font-weight="800" fill="#0F172A">Documented Technical &amp; Policy Signals</text>
+  <text x="768" y="256" class="font-sans" font-size="11.5" fill="#64748B">Multi-label citations in official docs (1 entity may cite &gt;1)</text>
+
+  <!-- Signal Rows (10 active signals; scale 13px/mention starting at x=984, max 10 = 130px) -->
+  <line x1="984" y1="274" x2="984" y2="534" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- 1. creator-disclosure: 10 -->
+  <text x="974" y="291" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Creator disclosure rule</text>
+  <rect x="984" y="280" width="130" height="15" rx="3" fill="#1D4ED8"/>
+  <text x="1122" y="292" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">10</text>
+
+  <!-- 2. c2pa: 7 -->
+  <text x="974" y="317" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">C2PA Content Credentials</text>
+  <rect x="984" y="306" width="91" height="15" rx="3" fill="#0F766E"/>
+  <text x="1083" y="318" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">7</text>
+
+  <!-- 3. metadata-indicators: 5 -->
+  <text x="974" y="343" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Metadata indicators</text>
+  <rect x="984" y="332" width="65" height="15" rx="3" fill="#1D4ED8"/>
+  <text x="1057" y="344" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">5</text>
+
+  <!-- 4. platform-classifier: 5 -->
+  <text x="974" y="369" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Platform AI classifier</text>
+  <rect x="984" y="358" width="65" height="15" rx="3" fill="#1D4ED8"/>
+  <text x="1057" y="370" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">5</text>
+
+  <!-- 5. invisible-watermark: 4 -->
+  <text x="974" y="395" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Invisible watermark</text>
+  <rect x="984" y="384" width="52" height="15" rx="3" fill="#0F766E"/>
+  <text x="1044" y="396" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">4</text>
+
+  <!-- 6. png-text-chunks: 3 -->
+  <text x="974" y="421" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">PNG text chunks</text>
+  <rect x="984" y="410" width="39" height="15" rx="3" fill="#0F766E"/>
+  <text x="1031" y="422" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">3</text>
+
+  <!-- 7. content-policy: 3 -->
+  <text x="974" y="447" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">AIGC content policy</text>
+  <rect x="984" y="436" width="39" height="15" rx="3" fill="#1D4ED8"/>
+  <text x="1031" y="448" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">3</text>
+
+  <!-- 8. visible-watermark: 2 -->
+  <text x="974" y="473" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">Visible watermark</text>
+  <rect x="984" y="462" width="26" height="15" rx="3" fill="#64748B"/>
+  <text x="1018" y="474" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">2</text>
+
+  <!-- 9. iptc-digital-source-type: 1 -->
+  <text x="974" y="499" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">IPTC DigitalSourceType</text>
+  <rect x="984" y="488" width="13" height="15" rx="3" fill="#0F766E"/>
+  <text x="1005" y="500" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+
+  <!-- 10. alpha-steganography: 1 -->
+  <text x="974" y="525" text-anchor="end" class="font-sans" font-size="11.5" font-weight="600" fill="#1E293B">PNG alpha steganography</text>
+  <rect x="984" y="514" width="13" height="15" rx="3" fill="#0F766E"/>
+  <text x="1005" y="526" class="font-mono" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+
+  <text x="768" y="553" class="font-sans" font-size="10" fill="#64748B">41 entities cite none-documented; Craiyon (workflow) cites visible watermark.</text>
+
+  <!-- Empirical Pending Callout Box -->
+  <rect x="768" y="566" width="370" height="68" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+  <text x="782" y="586" class="font-sans" font-size="11.5" font-weight="800" fill="#92400E">Empirical Study #1 Status: 0 / 71 Observed</text>
+  <text x="782" y="604" class="font-sans" font-size="10.5" fill="#78350F">All 71 rows are documentation audits (pending_study_1).</text>
+  <text x="782" y="621" class="font-sans" font-size="10.5" fill="#78350F">Per-source checks: 70 on 2026-11-03 · 1 (GMC) on 2026-12-09.</text>
+
+  <!-- Footer Band -->
+  <rect x="40" y="662" width="1120" height="72" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="683" class="font-sans" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#0F172A">Scope &amp; Caveat:</tspan> Documentation audit only — not a legal compliance verdict or empirical retention score. "Workflow Guide Only" means no public</text>
+  <text x="56" y="699" class="font-sans" font-size="10.5" fill="#334155">AI labeling or C2PA schema was documented in the cited vendor guide (not that AI controls are absent). Empirical AI generator audit deferred to Study #2.</text>
+  <text x="56" y="720" class="font-sans" font-size="11" font-weight="700" fill="#0F172A">Source: RemoveDog AI Metadata &amp; C2PA Policy Tracker (<tspan class="font-mono" fill="#1D4ED8">remove.dog/policy-tracker</tspan> · <tspan class="font-mono" fill="#475569">.json</tspan> · <tspan class="font-mono" fill="#475569">.csv</tspan>) · License: CC BY 4.0 · Schema v1.0.0</text>
+</svg>
