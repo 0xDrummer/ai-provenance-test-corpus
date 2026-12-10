@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "3.1.0",
+  "studyVersion": "2026-2027-v1",
+  "license": "CC0-1.0",
+  "fixtureCount": 10,
+  "generatedAtUtc": "2026-12-10T04:45:52.339Z",
+  "sha256Note": "SHA-256 digests establish byte identity of these fixtures; they do not establish collection provenance of external captures.",
+  "tools": {
+    "exiftoolVersion": "12.57",
+    "c2patoolVersion": "c2patool 0.9.12",
+    "nodeVersion": "v22.21.1"
+  },
+  "canaries": {
+    "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+    "xmpF01": {
+      "description": "RemoveDog 2026-2027 Synthetic C2PA Fixture 01 (CC0-1.0)",
+      "credit": "RemoveDog Research (CC0-1.0)"
+    },
+    "xmpF02": {
+      "description": "RemoveDog 2026-2027 Synthetic IPTC/XMP Fixture 02 (CC0-1.0)",
+      "credit": "RemoveDog Research (CC0-1.0)",
+      "creatorTool": "RemoveDog Synthetic Benchmark Generator 2.0",
+      "rights": "CC0 1.0 Universal (Public Domain Dedication)"
+    },
+    "gps": {
+      "lat": 0,
+      "latRef": "N",
+      "lon": 0,
+      "lonRef": "E",
+      "alt": 0,
+      "altRef": 0
+    },
+    "cameraCanary": {
+      "make": "SyntheticTestCam",
+      "model": "RemoveDog-Canary-2026",
+      "software": "SyntheticEditor 1.0",
+      "artist": "Synthetic Test Creator (CC0)",
+      "serialNumber": "SYNTH-TEST-000001",
+      "userComment": "privacy-canary-removedog-2026"
+    },
+    "thumbSha256": "6aaae74a9fa64107f8eea817a9b9dbe22f945cf01bf08edb0d773ad971a57d61",
+    "a1111Params": "A minimalist ceramic coffee mug on a white wooden table, natural daylight, studio product photograph\nNegative prompt: watermark, blurry\nSteps: 28, Sampler: DPM++ 2M Karras, CFG scale: 7, Seed: 20261209, Size: 1600x900, Model: synthetic_benchmark_v1",
+    "comfyPrompt": "{\"1\":{\"class_type\":\"CheckpointLoaderSimple\",\"inputs\":{\"ckpt_name\":\"synthetic_benchmark_v1.safetensors\"}},\"2\":{\"class_type\":\"CLIPTextEncode\",\"inputs\":{\"text\":\"A minimalist ceramic coffee mug on a white wooden table\"}},\"3\":{\"class_type\":\"KSampler\",\"inputs\":{\"seed\":20261209,\"steps\":28,\"cfg\":7,\"sampler_name\":\"dpmpp_2m\"}}}",
+    "comfyWorkflow": "{\"last_node_id\":3,\"last_link_id\":2,\"nodes\":[{\"id\":1,\"type\":\"CheckpointLoaderSimple\"},{\"id\":3,\"type\":\"KSampler\",\"widgets_values\":[20261209,\"fixed\",28,7]}],\"version\":0.4}",
+    "ztxtComment": "removedog-ztxt-prompt-canary-2026"
+  },
+  "fixtures": [
+    {
+      "id": "f00-jpg",
+      "family": "fixture-00-clean-control",
+      "file": "fixture-00-clean-control.jpg",
+      "format": "jpeg",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": true,
+        "c2pa": false,
+        "iptcDigitalSourceType": false,
+        "xmp": false,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": false
+      },
+      "byteLength": 21112,
+      "width": 1600,
+      "height": 900,
+      "sha256": "6bc244a8aa1ca0471ba204fc9fe6bd5e082922bc826ff8ab4d7af79a6291dbb6"
+    },
+    {
+      "id": "f00-png",
+      "family": "fixture-00-clean-control",
+      "file": "fixture-00-clean-control.png",
+      "format": "png",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": true,
+        "c2pa": false,
+        "iptcDigitalSourceType": false,
+        "xmp": false,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": false
+      },
+      "byteLength": 9644,
+      "width": 1600,
+      "height": 900,
+      "sha256": "8f2866937eb69082f5578773e6852fd00f3e6408d656b2d5fb07039ce219f9ad"
+    },
+    {
+      "id": "f01-jpg",
+      "family": "fixture-01-c2pa-signed",
+      "file": "fixture-01-c2pa-signed.jpg",
+      "format": "jpeg",
+      "deterministicBytes": false,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": true,
+        "iptcDigitalSourceType": true,
+        "xmp": true,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": false
+      },
+      "byteLength": 64461,
+      "width": 1600,
+      "height": 900,
+      "sha256": "e9c8a974156717054e71f284a90f30dd140b147cd0cb5da479212c69f7adbfbe"
+    },
+    {
+      "id": "f01-png",
+      "family": "fixture-01-c2pa-signed",
+      "file": "fixture-01-c2pa-signed.png",
+      "format": "png",
+      "deterministicBytes": false,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": true,
+        "iptcDigitalSourceType": true,
+        "xmp": true,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": false
+      },
+      "byteLength": 37520,
+      "width": 1600,
+      "height": 900,
+      "sha256": "43aba99b02874140603f1d90dbcbef64d311794380fd79e244391b480ef243c7"
+    },
+    {
+      "id": "f02-jpg",
+      "family": "fixture-02-iptc-xmp-only",
+      "file": "fixture-02-iptc-xmp-only.jpg",
+      "format": "jpeg",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": false,
+        "iptcDigitalSourceType": true,
+        "xmp": true,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": false
+      },
+      "byteLength": 24889,
+      "width": 1600,
+      "height": 900,
+      "sha256": "99eadef6e2722a8f0fb342c3df7a71d6bc593beda71f8759207a3dc5590bdd8c"
+    },
+    {
+      "id": "f02-png",
+      "family": "fixture-02-iptc-xmp-only",
+      "file": "fixture-02-iptc-xmp-only.png",
+      "format": "png",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": false,
+        "iptcDigitalSourceType": true,
+        "xmp": true,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": false
+      },
+      "byteLength": 10928,
+      "width": 1600,
+      "height": 900,
+      "sha256": "66c48b1537dc9ea283ce41ac335fe4b9819bd8cfe9c869537aaf2b17f830f22e"
+    },
+    {
+      "id": "f03-jpg",
+      "family": "fixture-03-exif-gps-privacy",
+      "file": "fixture-03-exif-gps-privacy.jpg",
+      "format": "jpeg",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": false,
+        "iptcDigitalSourceType": false,
+        "xmp": false,
+        "exifGps": true,
+        "exifSerial": true,
+        "exifThumbnail": true,
+        "promptChunks": false
+      },
+      "byteLength": 22970,
+      "width": 1600,
+      "height": 900,
+      "sha256": "c9d5b9fe2a6aaf010950e11080bffea593375ded0569491b06ad2e21954b47de"
+    },
+    {
+      "id": "f03-png",
+      "family": "fixture-03-exif-gps-privacy",
+      "file": "fixture-03-exif-gps-privacy.png",
+      "format": "png",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": false,
+        "iptcDigitalSourceType": false,
+        "xmp": false,
+        "exifGps": true,
+        "exifSerial": true,
+        "exifThumbnail": true,
+        "promptChunks": false
+      },
+      "byteLength": 11504,
+      "width": 1600,
+      "height": 900,
+      "sha256": "702dcee171c33ab674700e7087dc9d4def015df9c0e0343a50774a98e7643dd2"
+    },
+    {
+      "id": "f04-png",
+      "family": "fixture-04-prompt-chunks",
+      "file": "fixture-04-prompt-chunks.png",
+      "format": "png",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": false,
+        "iptcDigitalSourceType": false,
+        "xmp": false,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": true
+      },
+      "byteLength": 10477,
+      "width": 1600,
+      "height": 900,
+      "sha256": "0af79920103616e7c3c75338bb7da939784287cb04ebc9c6c49837adc836b1cf"
+    },
+    {
+      "id": "f04-jpg",
+      "family": "fixture-04-prompt-chunks",
+      "file": "fixture-04-prompt-chunks.jpg",
+      "format": "jpeg",
+      "deterministicBytes": true,
+      "expects": {
+        "cleanControl": false,
+        "c2pa": false,
+        "iptcDigitalSourceType": false,
+        "xmp": false,
+        "exifGps": false,
+        "exifSerial": false,
+        "exifThumbnail": false,
+        "promptChunks": true
+      },
+      "byteLength": 21534,
+      "width": 1600,
+      "height": 900,
+      "sha256": "6b60cb7d84a8569fa1838619c2120239e6514f7fac0b42f253dbc9e9500a0f17"
+    }
+  ]
+}
